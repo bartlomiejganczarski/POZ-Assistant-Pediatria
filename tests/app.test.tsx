@@ -35,7 +35,13 @@ describe('POZ Assistant Pediatria', () => {
     for (const title of titles) {
       await user.click(content.getByRole('link', { name: title }))
       expect(content.getByRole('heading', { name: title, level: 1 })).toBeTruthy()
-      expect(content.getByText('Ten moduł jest w przygotowaniu.')).toBeTruthy()
+      const section = title === 'Testy przesiewowe' ? 'Katalog testów' : 'Stan modułu'
+      expect(content.getByRole('heading', { name: section })).toBeTruthy()
+      if (title === 'Testy przesiewowe') {
+        for (const id of ['TP01', 'TP07', 'TP17', 'TP20']) {
+          expect(content.getByRole('button', { name: `Rozpocznij ${id}` })).toBeTruthy()
+        }
+      }
       await user.click(content.getByRole('link', { name: 'Ekran główny' }))
       expect(content.getByRole('heading', { name: 'Moduły' })).toBeTruthy()
     }

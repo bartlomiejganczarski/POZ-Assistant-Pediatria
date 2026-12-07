@@ -1,0 +1,40 @@
+.screen-stack { display: grid; gap: .85rem; min-width: 0; }
+.screen-fields, .screen-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  margin-block: .5rem;
+}
+.screen-catalog { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; }
+.screen-stack label { display: grid; gap: .2rem; }
+.screen-stack input:not([type="checkbox"]), .screen-stack select, .screen-stack textarea {
+  width: 100%; min-width: 0;
+  border: 1px solid var(--line); border-radius: .4rem; padding: .45rem;
+  background: var(--surface); color: var(--fg);
+}
+.screen-stack fieldset { border: 1px solid var(--line); padding: .75rem; min-width: 0; border-radius: .5rem; }
+.screen-stack legend { padding-inline: .25rem; }
+.screen-stack h3 { font-weight: 700; }
+.screen-stack .screen-check { display: flex; align-items: center; gap: .5rem; }
+.screen-error { color: var(--fg); border-inline-start: .2rem solid var(--accent); padding-inline-start: .45rem; }
+.screen-muted, .screen-copy [role="status"] { color: var(--muted); font-size: .9rem; }
+.screen-materials { border-top: 1px solid var(--line); padding-top: .5rem; }
+.screen-materials summary { cursor: pointer; color: var(--accent); }
+.screen-materials p { margin-block: .4rem; }
+.screen-table { overflow-x: auto; margin-block: .5rem; }
+.screen-table caption { text-align: left; }
+.screen-table td, .screen-table th { padding: .35rem; border-bottom: 1px solid var(--line); text-align: left; }
+.screen-calculations { padding-left: 1.3rem; list-style: disc; }
+.screen-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.screen-copy [role="status"] { padding-inline-start: .5rem; }
+.screen-stack [aria-pressed="true"] { border-color: var(--accent); background: var(--tint); }
+.screen-sides { margin-block: .5rem; }
+.screen-sides div { display: flex; gap: .75rem; }
+.screen-sides span { border: 1px solid var(--line); border-radius: 50%; min-width: 3rem; padding: .3rem; text-align: center; }
+.screen-sides figcaption { color: var(--muted); font-size: .85rem; }
+.screen-bilateral {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
